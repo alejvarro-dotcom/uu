@@ -1,0 +1,166 @@
+:root{
+  --accent: #7af0ff;
+  --accent-2: #8cffc9;
+  --glass-bg: rgba(255,255,255,0.03);
+  --glass-border: rgba(200,255,255,0.08);
+  --dark: #051018;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Montserrat',system-ui,Segoe UI,Roboto,Arial;
+  color:#eaf6ff;
+  /* usa la imagen local del proyecto para login */
+  background-image: url('../img/login.png');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  -webkit-font-smoothing:antialiased;
+}
+
+body::after{
+  content:''; position:fixed; inset:0;
+  background:linear-gradient(180deg, rgba(3,8,18,0.55), rgba(3,8,18,0.65));
+  z-index:0;
+}
+
+/* Caja principal con borde brillante */
+.box{
+  position:relative; z-index:1;
+  width:100%; max-width:480px;
+  padding:40px 44px;
+  border-radius:20px;
+  background:var(--glass-bg);
+  border:2px solid rgba(255,255,255,0.25);
+  box-shadow:
+    0 0 25px rgba(122,240,255,0.25),
+    0 0 60px rgba(122,240,255,0.1),
+    inset 0 0 25px rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px) saturate(1.3);
+  overflow:hidden;
+}
+
+.box::before{
+  content:''; position:absolute; inset:0; border-radius:20px; pointer-events:none;
+  background:linear-gradient(120deg, rgba(122,240,255,0.25), rgba(255,255,255,0.05), rgba(140,255,201,0.2));
+  animation: glow-border 6s linear infinite;
+  opacity:0.4;
+}
+
+@keyframes glow-border {
+  0% { filter:hue-rotate(0deg); }
+  100% { filter:hue-rotate(360deg); }
+}
+
+h1{
+  font-family:'Orbitron',sans-serif;
+  text-align:center;
+  margin:0 0 8px;
+  font-size:28px;
+  color:#e9fcff;
+  text-shadow: 0 2px 12px rgba(122,240,255,0.25);
+}
+p.lead{
+  text-align:center;
+  margin:0 0 22px;
+  color:#cdeff7;
+  opacity:0.95;
+}
+
+form{ display:flex; flex-direction:column; gap:16px }
+
+/* Inputs con borde luminoso */
+.input-glow{
+  position:relative;
+}
+.input-glow input{
+  width:100%;
+  padding:14px 18px;
+  border-radius:28px;
+  border:2px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.04);
+  color:#eaf6ff;
+  outline:none;
+  font-size:15px;
+  box-shadow:
+    0 0 15px rgba(122,240,255,0.15),
+    inset 0 0 10px rgba(255,255,255,0.05);
+  transition: all 0.3s ease;
+}
+
+.input-glow input::placeholder{ color: rgba(230,245,255,0.45); }
+
+.input-glow input:focus{
+  border-color: rgba(122,240,255,0.9);
+  box-shadow:
+    0 0 25px rgba(122,240,255,0.6),
+    inset 0 0 10px rgba(255,255,255,0.1);
+}
+
+/* Botón con borde luminoso y animación */
+.btn-glow {
+  position: relative;
+  display: inline-block;
+  padding: 14px 32px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 50px;
+  background: rgba(0,15,25,0.75);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 0 20px rgba(255,255,255,0.2),
+    inset 0 0 15px rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  padding: 2px;
+  background: linear-gradient(90deg, #fff, #7af0ff, #8cffc9, #fff);
+  background-size: 300%;
+  animation: glow-move 4s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0.7;
+}
+
+@keyframes glow-move {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.btn-glow:hover {
+  box-shadow:
+    0 0 30px rgba(122,240,255,0.6),
+    inset 0 0 20px rgba(122,240,255,0.3);
+  color: var(--accent);
+  transform: scale(1.03);
+}
+
+.btn-glow:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 10px rgba(122,240,255,0.3);
+}
+
+.small{ font-size:13px; color:#cfeef8 }
+a.link{ color:var(--accent-2); font-weight:700; text-decoration:none }
+.muted{ opacity:0.9; font-size:13px; color:#cfeef8 }
+
+@media(max-width:520px){
+  .box{ padding:26px 20px }
+  h1{ font-size:22px }
+}

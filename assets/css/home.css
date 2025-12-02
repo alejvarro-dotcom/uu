@@ -1,0 +1,79 @@
+:root{
+  --accent: #7af0ff;
+  --accent-2: #8cffc9;
+  --planet-size: 220px;
+  --glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Montserrat',system-ui,Segoe UI,Roboto,Arial;
+  background-image: url('../img/login.png');
+  background-size:cover; background-position:50% 50%;
+  animation: bg-pan 60s linear infinite alternate;
+  color:#eaf6ff;
+}
+
+body::after{ content:''; position:fixed; inset:0; background:linear-gradient(180deg, rgba(2,6,18,0.55), rgba(2,6,18,0.75)); z-index:0 }
+
+.topbar{ position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; padding:12px 28px; }
+.topbar .profile{ display:flex; align-items:center; gap:12px }
+.avatar{ width:56px; height:56px; border-radius:50%; border:2px solid rgba(255,255,255,0.12); box-shadow:0 4px 16px rgba(0,0,0,0.6) }
+.avatar{ width:56px; height:56px; border-radius:50%; border:2px solid rgba(255,255,255,0.12); box-shadow:0 4px 16px rgba(0,0,0,0.6); object-fit:cover }
+.avatar-link{ display:inline-block; width:56px; height:56px; border-radius:50%; overflow:hidden; margin-right:12px }
+.avatar-link .avatar{ display:block }
+.avatar, .avatar-link{ cursor:pointer }
+.brand{ font-family:'Orbitron',sans-serif; font-size:20px; text-align:center; line-height:1; }
+.brand span{ font-size:12px; display:block; opacity:0.9 }
+.status{ display:flex; align-items:center; gap:14px }
+.icon-btn{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:#eaf6ff; padding:8px 10px; border-radius:8px }
+
+.container{ position:relative; z-index:1; display:flex; gap:20px; padding:80px 40px 40px; align-items:center; min-height: calc(100vh - 140px); }
+.left-panel{ width:220px }
+.left-panel h4{ margin:0 0 10px; color:#cfeef8 }
+.friends{ list-style:none; padding:12px; margin:0; background:var(--glass); border:1px solid rgba(255,255,255,0.06); border-radius:12px }
+.friends li{ padding:8px 6px; display:flex; justify-content:space-between; align-items:center }
+.online{ color:#6ef17a }
+
+.center{ flex:1; text-align:center }
+.planets{ display:flex; gap:24px; justify-content:center; margin-bottom:22px }
+.planet{ width:var(--planet-size); position:relative; display:flex; flex-direction:column; align-items:center }
+.planet img{ width:var(--planet-size); height:var(--planet-size); object-fit:cover; border-radius:50%; border:2px solid rgba(255,255,255,0.06); box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(122,240,255,0.06); transform-origin:center center; will-change:transform,filter; animation: float 6s ease-in-out infinite; -webkit-mask-image: radial-gradient(circle at 50% 50%, black 60%, transparent 100%); }
+.planet .code{ margin-top:8px; background:rgba(0,0,0,0.4); padding:8px 10px; border-radius:12px; display:inline-block; color:#eaf6ff; border:1px solid rgba(255,255,255,0.06) }
+
+.actions{ display:flex; flex-direction:column; gap:14px; align-items:center }
+.btn-main{ width:420px; max-width:90%; padding:14px 18px; border-radius:28px; border:2px solid rgba(255,255,255,0.18); background:linear-gradient(90deg, rgba(2,6,18,0.9), rgba(8,20,30,0.95)); color:#eaf6ff; font-weight:700; box-shadow:0 10px 30px rgba(0,0,0,0.6) }
+.btn-main:hover{ box-shadow:0 12px 40px rgba(122,240,255,0.06) }
+
+.right-panel{ width:120px; display:flex; align-items:flex-end; justify-content:center }
+.shop{ width:80px; height:80px; border-radius:12px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.06); color:#eaf6ff }
+
+@media(max-width:920px){
+  .planets{ flex-direction:column; align-items:center }
+  .planet img{ width:180px; height:180px }
+  .left-panel{ display:none }
+  .right-panel{ display:none }
+}
+
+/* Background pan */
+@keyframes bg-pan{
+  0%{ background-position:45% 50%; }
+  100%{ background-position:55% 50%; }
+}
+
+/* Planets floating animation */
+@keyframes float{
+  0%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-12px) rotate(1.75deg); }
+  100%{ transform: translateY(0) rotate(0deg); }
+}
+
+/* Slight variance per planet */
+.planets .planet:nth-child(1) img{ animation-duration:6s; animation-delay:0s }
+.planets .planet:nth-child(2) img{ animation-duration:7.5s; animation-delay:0.6s }
+.planets .planet:nth-child(3) img{ animation-duration:5.5s; animation-delay:0.3s }
+
+/* Add subtle hover scale/glow */
+.planet img:hover{ transform: translateY(-10px) scale(1.02); filter:drop-shadow(0 8px 30px rgba(122,240,255,0.07)); }
+

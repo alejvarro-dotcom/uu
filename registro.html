@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Crea una cuenta - Juego</title>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/registro.css">
+    </head>
+    <body>
+        <div class="box">
+            <h1>CREA UNA CUENTA</h1>
+            <p class="lead">Únete a esta divertida aventura</p>
+
+            <form id="registerForm" novalidate>
+                <div class="input-glow"><input type="text" id="username" name="username" placeholder="Usuario" required></div>
+                <div class="input-glow"><input type="email" id="email" name="email" placeholder="Email" required></div>
+                <div class="input-glow"><input type="password" id="password" name="password" placeholder="Contraseña" required></div>
+                <div class="input-glow"><input type="password" id="confirm" name="confirm" placeholder="Confirmar contraseña" required></div>
+
+                <div style="text-align:center; margin-top:6px"><button type="submit" class="btn-glow">Crear cuenta</button></div>
+            </form>
+
+            <p class="small" style="text-align:center; margin-top:14px">¿Ya tienes cuenta? <a class="link" href="signin.html">Iniciar sesion</a></p>
+        </div>
+
+        <script src="assets/js/register.js"></script>
+    </body>
+</html>

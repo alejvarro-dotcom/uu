@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión - Juego</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/login.css">
+</head>
+
+<body>
+    <div class="box">
+        <h1>INICIAR SESIÓN</h1>
+        <p class="lead">Accede a tu cuenta</p>
+
+        <form id="loginForm" action="home.html" method="get" novalidate>
+            <div class="input-glow">
+                <input type="text" id="user" name="user" placeholder="Usuario o Email">
+            </div>
+
+            <div class="input-glow">
+                <input type="password" id="password" name="password" placeholder="Contraseña">
+            </div>
+
+            <button type="submit" class="btn-glow">Iniciar sesión</button>
+        </form>
+
+        <p class="small" style="text-align:center; margin-top:14px">
+            ¿No tienes cuenta? <a class="link" href="registro.html">Crear cuenta</a>
+        </p>
+
+        <p class="muted" id="statusInfo" style="text-align:center; margin-top:8px">
+            Máx. 5 intentos, bloqueo 5 minutos (cliente, demo)
+        </p>
+    </div>
+
+    <script src="assets/js/login.js"></script>
+</body>
+
+</html>

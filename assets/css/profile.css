@@ -1,0 +1,97 @@
+:root{ --accent: #7af0ff; --glass: rgba(255,255,255,0.04) }
+*{box-sizing:border-box}
+body{ margin:0; font-family:'Montserrat',system-ui,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,#021024,#04182a); color:#eaf6ff }
+.profile-page{ display:flex; flex-direction:row; gap:32px; padding:32px 0; max-width:1200px; margin:0 auto; position:relative; min-height:80vh }
+.glass-box{ background:rgba(255,255,255,0.08); border:1.5px solid var(--accent); border-radius:18px; box-shadow:0 8px 40px rgba(122,240,255,0.09), 0 2px 24px rgba(0,0,0,0.18); backdrop-filter: blur(8px); padding:18px 22px; }
+.friends-panel{ width:220px; min-width:180px; }
+.friends-panel h4{ margin-bottom:10px; color:#cfeef8; font-size:18px; }
+.friends-list{ list-style:none; padding:0; margin:0; }
+.friends-list li{ display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:8px; margin-bottom:6px; background:rgba(0,0,0,0.18); color:#eaf6ff; font-size:15px; }
+.online-dot{ width:12px; height:12px; border-radius:50%; background:#6ef17a; display:inline-block; margin-left:8px; }
+.center-panel{ flex:1; display:flex; flex-direction:column; align-items:center; gap:18px; }
+.avatar-circle{ display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; margin-bottom:8px; background:transparent; border:0; box-shadow:none }
+.profile-avatar{ width:160px; height:160px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,0.08); box-shadow:0 8px 20px rgba(0,0,0,0.5) }
+.profile-name{ color:#eaf6ff; font-size:22px; font-family:'Orbitron',sans-serif; font-weight:700; margin-top:8px; text-shadow:0 2px 8px #021024 }
+.profile-level{ color:#cfeef8; font-size:16px; margin-top:2px; }
+.profile-tabs{ display:flex; gap:12px; margin-bottom:10px; }
+.tab-btn{ background:rgba(122,240,255,0.09); color:#eaf6ff; border:1.5px solid var(--accent); border-radius:8px; padding:8px 18px; font-size:15px; font-family:'Orbitron',sans-serif; cursor:pointer; box-shadow:0 2px 12px rgba(122,240,255,0.09); transition:background 0.2s }
+.tab-btn.active, .tab-btn:hover{ background:var(--accent); color:#021024 }
+.stats-box{ margin-bottom:10px; }
+.stats-box h4{ color:#7af0ff; font-size:17px; margin-bottom:8px; }
+.stats-list{ list-style:none; padding:0; margin:0; }
+.stats-list li{ display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:15px; color:#eaf6ff; }
+.avatar-custom{ margin-bottom:10px; }
+.avatar-custom h4{ color:#7af0ff; font-size:17px; margin-bottom:8px; }
+.avatar-options{ display:flex; gap:18px; justify-content:center; }
+.avatar-option{ width:56px; height:56px; border-radius:10px; border:1px solid rgba(122,240,255,0.14); object-fit:cover; box-shadow:0 1px 8px rgba(0,0,0,0.45); cursor:pointer; transition:transform 0.12s, box-shadow 0.12s }
+.avatar-option.active, .avatar-option:hover{ transform:translateY(-4px); box-shadow:0 10px 24px rgba(122,240,255,0.06) }
+.profile-actions{ display:flex; gap:18px; justify-content:center; margin-top:10px; }
+.action-btn{ background:rgba(122,240,255,0.09); color:#eaf6ff; border:1.5px solid var(--accent); border-radius:8px; padding:10px 22px; font-size:15px; font-family:'Orbitron',sans-serif; cursor:pointer; box-shadow:0 2px 12px rgba(122,240,255,0.09); transition:background 0.2s }
+.action-btn:hover{ background:var(--accent); color:#021024 }
+.side-buttons{ display:flex; flex-direction:column; gap:14px; margin-right:18px; margin-top:10px; }
+.side-btn{ background:rgba(122,240,255,0.09); color:#eaf6ff; border:1.5px solid var(--accent); border-radius:50px; padding:10px 22px; font-size:15px; font-family:'Orbitron',sans-serif; cursor:pointer; box-shadow:0 2px 12px rgba(122,240,255,0.09); transition:background 0.2s }
+.side-btn:hover{ background:var(--accent); color:#021024 }
+.topbar{ display:flex; align-items:center; padding:12px 20px; gap:12px }
+.topbar .back{ color:#cfeef8; text-decoration:none; font-weight:600 }
+.brand{ margin-left:auto; font-family:'Orbitron',sans-serif }
+.profile-page{ display:flex; gap:28px; padding:28px; max-width:1100px; margin:0 auto }
+.profile-card{ background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:14px; padding:20px; display:flex; gap:18px; align-items:center; width:420px }
+.avatar-wrap{ width:140px; display:flex; flex-direction:column; align-items:center }
+.profile-avatar{ width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.6) }
+.change-btn{ margin-top:10px; background:linear-gradient(90deg, rgba(10,20,30,0.6), rgba(8,20,30,0.8)); padding:8px 10px; border-radius:10px; cursor:pointer }
+.change-btn input{ display:none }
+.info{ flex:1 }
+.name-row{ display:flex; gap:8px; align-items:center }
+.name-row input{ padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:#eaf6ff }
+.name-row button{ padding:8px 10px; border-radius:8px; cursor:pointer }
+.level{ margin-top:8px; color:#cfeef8 }
+.xp-row{ margin-top:12px }
+.xp-bar{ width:100%; height:14px; background:rgba(255,255,255,0.04); border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.06) }
+.xp-fill{ height:100%; background:linear-gradient(90deg,var(--accent), #8cffc9); width:0 }
+.xp-numbers{ margin-top:6px; font-size:13px; color:#cfeef8 }
+.xp-controls{ margin-top:10px; display:flex; gap:8px }
+.achievements{ background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:18px; flex:1 }
+.ach-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px }
+.ach-item{ display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:8px; background:rgba(0,0,0,0.18) }
+.add-ach{ margin-top:12px; display:flex; gap:8px }
+.add-ach input{ flex:1; padding:8px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:#eaf6ff }
+.add-ach button{ padding:8px 12px; border-radius:8px }
+
+/* Ajustes tipo mock: aro neón, panel lateral alto y botones dobles */
+.avatar-circle{ display:flex; flex-direction:column; align-items:center; gap:8px }
+/* avatar-inner removed: keep only the circular avatar image */
+
+.friends-panel{ padding:22px; height:74vh; border-radius:18px; border-left:4px solid rgba(122,240,255,0.18); box-shadow:0 0 30px rgba(42,200,255,0.06), inset 0 0 18px rgba(10,20,30,0.25) }
+.friends-panel h4{ font-weight:700; letter-spacing:0.6px }
+.friends-list{ margin-top:12px }
+
+.profile-tabs{ gap:14px }
+.tab-btn{ min-width:110px; padding:10px 16px; border-radius:10px; background:transparent; border:1px solid rgba(255,255,255,0.04) }
+.tab-btn.active{ background:transparent; border:2px solid var(--accent); box-shadow:0 6px 20px rgba(122,240,255,0.08) }
+
+.side-buttons{ align-self:flex-start; margin-top:40px }
+.side-btn{ position:relative; padding:12px 22px; border-radius:12px; overflow:visible }
+.side-btn::before{ content:''; position:absolute; right:-10px; top:50%; transform:translateY(-50%); width:14px; height:46px; border-radius:12px; background:linear-gradient(180deg, rgba(122,240,255,0.06), rgba(122,240,255,0.02)); box-shadow:0 6px 24px rgba(122,240,255,0.06); }
+.side-btn{ border:2px solid rgba(122,240,255,0.12); background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)) }
+.side-btn:hover{ transform:translateX(4px); box-shadow:0 10px 40px rgba(122,240,255,0.06) }
+
+@media (max-width:900px){
+	.profile-page{ flex-direction:column; padding:18px }
+	.friends-panel{ width:100%; height:auto }
+	.side-buttons{ flex-direction:row; gap:8px; margin:12px 0 }
+}
+
+/* Centro: caja principal estilo mock */
+.center-card{ width:560px; border-radius:18px; padding:26px; display:flex; flex-direction:column; align-items:center; gap:12px; border:2px solid rgba(122,240,255,0.08); box-shadow:0 12px 40px rgba(10,20,30,0.6), inset 0 0 30px rgba(122,240,255,0.02) }
+.center-card .stats-box{ width:100%; margin-top:8px }
+.center-card h4{ font-size:15px; color:#dffaff }
+.center-card .stats-list li{ padding:8px 12px; border-radius:10px; background:linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.06)); margin-bottom:8px }
+
+.edit-name-btn{ margin-left:10px; background:transparent; border:0; color:#9ef0ff; cursor:pointer; font-size:14px }
+.edit-name-btn:hover{ color:#ffffff }
+
+.profile-name{ display:flex; align-items:center; gap:8px }
+
+/* Cuando la tarjeta central tiene fondo de avatar */
+.center-card .glass-box{ position:relative; z-index:2 }
+.center-card h4, .center-card .stats-list li, .center-card .profile-name{ position:relative; z-index:3 }

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verificación - Juego</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/verificacion.css">
+  </head>
+  <body>
+    <div class="verify-wrapper">
+      <div class="verify-panel">
+        <h2 class="verify-title">Verifica que eres tú</h2>
+        <p class="verify-lead">Hemos enviado un código a tu correo. Introduce el código para continuar.</p>
+
+        <form id="verifyForm">
+          <div class="field input-glow">
+            <input type="text" id="code" name="code" placeholder="Introduce el código" maxlength="8" autocomplete="one-time-code">
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary" id="verifyBtn">VERIFICANDO...</button>
+          </div>
+        </form>
+
+        <div class="muted">¿No llegó el código? <button class="btn-secondary" id="resendBtn">reenviar código</button></div>
+      </div>
+    </div>
+
+    <script src="assets/js/verificacion.js"></script>
+  </body>
+</html>
